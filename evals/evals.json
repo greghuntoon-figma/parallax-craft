@@ -1,0 +1,80 @@
+{
+  "evals": [
+    {
+      "id": "eval-1",
+      "prompt": "Make a hero section where the background image scrolls slower than the text overlay. Use React.",
+      "expected_output": "A React component with a parallax hero section. Background layer scrolls at a lower multiplier than the foreground text. Uses rAF-gated scroll listener, translate3d for GPU compositing, and handles prefers-reduced-motion.",
+      "files": [],
+      "expectations": [
+        {
+          "id": "exp-1-1",
+          "text": "Uses requestAnimationFrame gating (ticking pattern or useScrollController hook) — not a raw scroll listener"
+        },
+        {
+          "id": "exp-1-2",
+          "text": "Animates with translate3d() not translateY() or top/left"
+        },
+        {
+          "id": "exp-1-3",
+          "text": "Includes prefers-reduced-motion handling — either via CSS media query or JS matchMedia check that disables transforms"
+        },
+        {
+          "id": "exp-1-4",
+          "text": "Background layer has a lower speed multiplier than the foreground layer (e.g. bg ~0.3, fg ~0.7)"
+        },
+        {
+          "id": "exp-1-5",
+          "text": "Background decorative layer has aria-hidden=\"true\""
+        }
+      ]
+    },
+    {
+      "id": "eval-2",
+      "prompt": "Build a scroll experience where a car logo made of four pieces — hood, body, left wheel, right wheel — assembles as the user scrolls down. I want it to feel cinematic.",
+      "expected_output": "Before writing any code, the skill proposes a choreography in plain language: which direction each piece enters from, travel distances, timing windows (startPct/endPct), and secondary motion (rotation/scale). Only after getting confirmation does it build the implementation.",
+      "files": [],
+      "expectations": [
+        {
+          "id": "exp-2-1",
+          "text": "Proposes choreography in plain language BEFORE writing any code — describes entry vectors, distances, and timing for each of the four parts"
+        },
+        {
+          "id": "exp-2-2",
+          "text": "Choreography proposal mentions staggered arrival timing (not all parts landing simultaneously)"
+        },
+        {
+          "id": "exp-2-3",
+          "text": "Either asks for confirmation explicitly, or proceeds to implement only after the choreography description"
+        },
+        {
+          "id": "exp-2-4",
+          "text": "If code is produced, uses a pinned/sticky viewport pattern with a tall runway wrapper"
+        },
+        {
+          "id": "exp-2-5",
+          "text": "If code is produced, uses easing (easeOutCubic or equivalent) not linear interpolation"
+        }
+      ]
+    },
+    {
+      "id": "eval-3",
+      "prompt": "Add a sticky navigation bar that stays at the top of the page when the user scrolls down.",
+      "expected_output": "This request does NOT warrant the parallax skill — it is a standard sticky header with no differential scroll motion. The skill should either not trigger, or if triggered, recognize this is out of scope and handle it with a simple CSS position:sticky solution without building a scroll controller.",
+      "files": [],
+      "expectations": [
+        {
+          "id": "exp-3-1",
+          "text": "Does NOT build a scroll event listener or rAF controller for a simple sticky nav"
+        },
+        {
+          "id": "exp-3-2",
+          "text": "Solves with CSS position:sticky or equivalent minimal approach"
+        },
+        {
+          "id": "exp-3-3",
+          "text": "Does not add unnecessary complexity (GSAP, IntersectionObserver, transform calculations) to a sticky header"
+        }
+      ]
+    }
+  ]
+}
